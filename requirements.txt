@@ -1,0 +1,8 @@
+Flask==3.1.2
+-e api
+-e platform
+-e data_source_plugin-1
+-e data_source_plugin-2
+-e simple_visualizer
+-e block_visualizer
+-e graph_explorer

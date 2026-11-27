@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graph-explorer"
+version = "0.1.0"
+description = "Flask application for the graph platform."
+requires-python = ">=3.10"
+dependencies = [
+    "graph-platform[flask]==0.1.0",
+    "data-source-plugin-1==0.1.0",
+    "data-source-plugin-2==0.1.0",
+    "simple-visualizer==0.1.0",
+    "block-visualizer==0.1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

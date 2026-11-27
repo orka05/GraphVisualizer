@@ -1,0 +1,52 @@
+# GraphVisualizer
+
+Graph visualization project based on the [original course specification](https://github.com/DanijelRadakovic/sok/blob/master/00-specifkacija-projekta/README.md).
+Currently, only the initial Flask application and API and platform packaging are set up.
+The graph model, search, filters, workspaces, CLI, and plugins are not yet implemented.
+
+## Team 18
+
+Team members: Vladimir Petrović, Nikola Petrović, Igor Panić, Danilo Torbica.
+
+## Structure
+
+- `api/`: shared graph model and plugin contracts; Python package `graph_api`.
+- `platform/`: core library `graph_platform`, with separate Flask integration
+  in `web.py`. Web routes, HTML templates, and static content are located here.
+  The core package does not import Flask; Flask is an optional platform dependency.
+- `graph_explorer/`: Flask application that registers the platform's Blueprint.
+- `data_source_plugin-1/`, `data_source_plugin-2/`, `simple_visualizer/`, and
+  `block_visualizer/`: placeholder packages without implementations, each with its own
+  `pyproject.toml` and `src/<package_name>/__init__.py`. Each depends on the API
+  and is installed through `requirements.txt`.
+  Rename the data source plugins once the data sources are selected.
+  Plugin parameters will be documented once the plugins are implemented.
+
+## Installation on Windows (PowerShell)
+
+Python 3.10 or newer is required. After cloning, run all commands
+from the repository root:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Pip is upgraded because older versions do not support editable installation from `pyproject.toml`.
+Components are installed in editable mode (`-e`), so Python code changes do not
+require reinstallation. Rerun the pip installation command after changing dependencies.
+
+## Running the application
+
+```powershell
+.\.venv\Scripts\python.exe -m flask --app graph_explorer run
+```
+
+Open http://127.0.0.1:5000. To enable automatic reloading during development:
+
+```powershell
+.\.venv\Scripts\python.exe -m flask --app graph_explorer run --debug
+```
+
+In VS Code, select `.venv\Scripts\python.exe` using `Python: Select Interpreter`.

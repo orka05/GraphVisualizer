@@ -64,6 +64,23 @@ class GraphTests(unittest.TestCase):
 
         self.assertEqual(graph.edges, [])
 
+    def test_undirected_graph_allows_one_edge_between_two_nodes(self) -> None:
+        graph = Graph(directed=False)
+        a, b = Node("a"), Node("b")
+        graph.add_node(a)
+        graph.add_node(b)
+        graph.add_edge(Edge("ab", a, b))
+        graph.add_edge(Edge("aa", a, a))
+
+        with self.assertRaises(ValueError):
+            graph.add_edge(Edge("ba", b, a))
+        with self.assertRaises(ValueError):
+            graph.add_edge(Edge("ab2", a, b))
+        with self.assertRaises(ValueError):
+            graph.add_edge(Edge("aa2", a, a))
+
+        self.assertEqual([edge.id for edge in graph.edges], ["ab", "aa"])
+
     def test_returned_lists_do_not_change_graph(self) -> None:
         graph = Graph(directed=True)
         graph.add_node(Node("a"))

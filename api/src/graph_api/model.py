@@ -85,6 +85,8 @@ class Graph:
         self._directed = directed
         self._nodes: dict[str, Node] = {}
         self._edges: dict[str, Edge] = {}
+        # Node pairs already connected in an undirected graph.
+        self._connected_pairs: set[frozenset[str]] = set()
 
     @property
     def directed(self) -> bool:
@@ -116,9 +118,13 @@ class Graph:
     def add_edge(self, edge: Edge) -> None:
         """Add an edge between two nodes that are already in the graph.
 
+        In an undirected graph, two nodes can be connected by only one edge,
+        because A–B and B–A are the same connection.
+
         Raises:
             ValueError: If the graph already has an edge with the same id,
-                or if an endpoint is not a node of this graph.
+                if an endpoint is not a node of this graph, or if the graph
+                is undirected and the nodes are already connected.
         """
         if edge.id in self._edges:
             raise ValueError(f"Edge with id {edge.id!r} already exists.")
@@ -127,7 +133,15 @@ class Graph:
                 raise ValueError(
                     f"Node with id {endpoint.id!r} is not part of the graph."
                 )
+        pair = frozenset((edge.source.id, edge.target.id))
+        if not self._directed and pair in self._connected_pairs:
+            raise ValueError(
+                f"Nodes {edge.source.id!r} and {edge.target.id!r} are already "
+                "connected in this undirected graph."
+            )
         self._edges[edge.id] = edge
+        if not self._directed:
+            self._connected_pairs.add(pair)
 
     def get_node(self, node_id: str) -> Node | None:
         """Return the node with the given id, or None if there is none."""

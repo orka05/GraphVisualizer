@@ -9,17 +9,6 @@ AttributeValue: TypeAlias = int | str | float | date
 
 
 class Node:
-    """A graph node with a unique identifier and typed attributes.
-
-    Args:
-        node_id: Identifier that is unique within a graph. Must not be empty.
-        attributes: Initial attributes. The mapping is copied, so later
-            changes won't affect the node.
-
-    Raises:
-        ValueError: If node_id is empty.
-    """
-
     def __init__(
         self,
         node_id: str,
@@ -38,26 +27,7 @@ class Node:
     def __repr__(self) -> str:
         return f"Node(id={self._id!r}, attributes={self.attributes!r})"
 
-
 class Edge:
-    """A graph edge connecting two nodes, with typed attributes.
-
-    Whether the edge is directed is defined by the graph that contains it.
-    In a directed graph the edge goes from ``source`` to ``target``; in an
-    undirected graph the order of the endpoints has no meaning.
-    An edge may connect a node to itself.
-
-    Args:
-        edge_id: Identifier that is unique within a graph. Must not be empty.
-        source: Node where the edge starts.
-        target: Node where the edge ends.
-        attributes: Initial attributes. The mapping is copied, so later
-            changes won't affect the edge.
-
-    Raises:
-        ValueError: If edge_id is empty.
-    """
-
     def __init__(
         self,
         edge_id: str,
@@ -91,4 +61,67 @@ class Edge:
         return (
             f"Edge(id={self._id!r}, source={self._source.id!r}, "
             f"target={self._target.id!r}, attributes={self.attributes!r})"
+        )
+
+class Graph:
+    def __init__(self, *, directed: bool) -> None:
+        self._directed = directed
+        self._nodes: dict[str, Node] = {}
+        self._edges: dict[str, Edge] = {}
+
+    @property
+    def directed(self) -> bool:
+        """Whether the edges go from ``source`` to ``target``."""
+        return self._directed
+
+    @property
+    def nodes(self) -> list[Node]:
+        """Nodes in insertion order. Changing the returned list does not
+        change the graph."""
+        return list(self._nodes.values())
+
+    @property
+    def edges(self) -> list[Edge]:
+        """Edges in insertion order. Changing the returned list does not
+        change the graph."""
+        return list(self._edges.values())
+
+    def add_node(self, node: Node) -> None:
+        """Add a node to the graph.
+
+        Raises:
+            ValueError: If the graph already has a node with the same id.
+        """
+        if node.id in self._nodes:
+            raise ValueError(f"Node with id {node.id!r} already exists.")
+        self._nodes[node.id] = node
+
+    def add_edge(self, edge: Edge) -> None:
+        """Add an edge between two nodes that are already in the graph.
+
+        Raises:
+            ValueError: If the graph already has an edge with the same id,
+                or if an endpoint is not a node of this graph.
+        """
+        if edge.id in self._edges:
+            raise ValueError(f"Edge with id {edge.id!r} already exists.")
+        for endpoint in (edge.source, edge.target):
+            if self._nodes.get(endpoint.id) is not endpoint:
+                raise ValueError(
+                    f"Node with id {endpoint.id!r} is not part of the graph."
+                )
+        self._edges[edge.id] = edge
+
+    def get_node(self, node_id: str) -> Node | None:
+        """Return the node with the given id, or ``None`` if there is none."""
+        return self._nodes.get(node_id)
+
+    def get_edge(self, edge_id: str) -> Edge | None:
+        """Return the edge with the given id, or ``None`` if there is none."""
+        return self._edges.get(edge_id)
+
+    def __repr__(self) -> str:
+        return (
+            f"Graph(directed={self._directed!r}, nodes={len(self._nodes)}, "
+            f"edges={len(self._edges)})"
         )

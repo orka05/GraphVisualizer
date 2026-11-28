@@ -50,3 +50,30 @@ Open http://127.0.0.1:5000. To enable automatic reloading during development:
 ```
 
 In VS Code, select `.venv\Scripts\python.exe` using `Python: Select Interpreter`.
+
+## Development and type checking
+
+Each team member creates their own `.venv`; the virtual environment is not
+committed to Git. Install the development dependencies from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+```
+
+The shared `pyrightconfig.json` enables strict checking for all components and
+tests, targeting the minimum supported Python version (3.10). It also provides
+the source paths for local packages. The VS Code settings enable strict Pylance
+checking; install the Python and Pylance extensions and select your local interpreter.
+
+Use precise type annotations for function parameters, return values, and model
+attributes. Avoid `Any` and suppressions that bypass type errors. Annotations do
+not replace runtime input validation.
+
+Run both checks before merging a pull request:
+
+```powershell
+.\.venv\Scripts\python.exe -m pyright
+.\.venv\Scripts\python.exe -m unittest discover -s graph_explorer\tests -v
+```
+
+Static type checking does not replace tests or change Python's runtime behavior.

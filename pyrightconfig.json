@@ -1,0 +1,31 @@
+{
+  "include": [
+    "api",
+    "platform",
+    "graph_explorer",
+    "data_source_plugin-1",
+    "data_source_plugin-2",
+    "simple_visualizer",
+    "block_visualizer"
+  ],
+  "exclude": [
+    "**/__pycache__",
+    "**/*.egg-info",
+    "**/build",
+    "**/dist",
+    ".venv"
+  ],
+  "extraPaths": [
+    "api/src",
+    "platform/src",
+    "graph_explorer/src",
+    "data_source_plugin-1/src",
+    "data_source_plugin-2/src",
+    "simple_visualizer/src",
+    "block_visualizer/src"
+  ],
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.10",
+  "typeCheckingMode": "strict"
+}

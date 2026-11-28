@@ -22,6 +22,17 @@ Team members: Vladimir Petrović, Nikola Petrović, Igor Panić, Danilo Torbica.
   Rename the data source plugins once the data sources are selected.
   Plugin parameters will be documented once the plugins are implemented.
 
+## Writing plugins
+
+Plugin contracts are defined in `graph_api`.
+
+- Data source: subclass `DataSourcePlugin` and define `identifier`, `name`,
+  `parameters` and `build_graph`.
+- Simple visualizer: subclass `NodeVisualizerPlugin` and define `identifier`,
+  `name` and `render_node`. Override `config` or `edge_label` if needed.
+- Custom visualizer: subclass `VisualizerPlugin` and define `identifier`,
+  `name` and `render` to control the whole HTML output.
+
 ## Installation on Windows (PowerShell)
 
 Python 3.10 or newer is required. After cloning, run all commands

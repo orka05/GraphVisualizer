@@ -73,6 +73,7 @@ Run both checks before merging a pull request:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pyright
+.\.venv\Scripts\python.exe -m unittest discover -s api\tests -v
 .\.venv\Scripts\python.exe -m unittest discover -s graph_explorer\tests -v
 ```
 

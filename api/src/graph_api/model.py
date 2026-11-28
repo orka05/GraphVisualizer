@@ -9,6 +9,11 @@ AttributeValue: TypeAlias = int | str | float | date
 
 
 class Node:
+    """A graph node with a unique id and typed attributes.
+
+    The attributes mapping is copied. Raises ValueError if the id is empty.
+    """
+
     def __init__(
         self,
         node_id: str,
@@ -28,6 +33,12 @@ class Node:
         return f"Node(id={self._id!r}, attributes={self.attributes!r})"
 
 class Edge:
+    """An edge from source to target node, with a unique id and typed attributes.
+
+    The containing graph decides whether the edge is directed. The attributes
+    mapping is copied. Raises ValueError if the id is empty.
+    """
+
     def __init__(
         self,
         edge_id: str,
@@ -64,6 +75,12 @@ class Edge:
         )
 
 class Graph:
+    """A directed or undirected graph of nodes and edges.
+
+    Supports connected, disconnected, cyclic, and acyclic graphs, including
+    self-loops and isolated nodes.
+    """
+
     def __init__(self, *, directed: bool) -> None:
         self._directed = directed
         self._nodes: dict[str, Node] = {}
@@ -71,7 +88,7 @@ class Graph:
 
     @property
     def directed(self) -> bool:
-        """Whether the edges go from ``source`` to ``target``."""
+        """Whether the edges go from source to target."""
         return self._directed
 
     @property
@@ -113,11 +130,11 @@ class Graph:
         self._edges[edge.id] = edge
 
     def get_node(self, node_id: str) -> Node | None:
-        """Return the node with the given id, or ``None`` if there is none."""
+        """Return the node with the given id, or None if there is none."""
         return self._nodes.get(node_id)
 
     def get_edge(self, edge_id: str) -> Edge | None:
-        """Return the edge with the given id, or ``None`` if there is none."""
+        """Return the edge with the given id, or None if there is none."""
         return self._edges.get(edge_id)
 
     def __repr__(self) -> str:

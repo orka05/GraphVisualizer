@@ -1,6 +1,6 @@
 """Graph data model shared by the platform and plugins."""
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from datetime import date
 from typing import TypeAlias
 
@@ -136,6 +136,30 @@ class Graph:
     def get_edge(self, edge_id: str) -> Edge | None:
         """Return the edge with the given id, or None if there is none."""
         return self._edges.get(edge_id)
+
+    def subgraph(self, node_ids: Iterable[str]) -> "Graph":
+        """Return a new graph with the given nodes and the edges between them.
+
+        The new graph keeps the direction of this graph and shares its node
+        and edge objects, so attribute changes are visible in both graphs.
+        This graph is not changed, so it can always be used again.
+
+        Raises:
+            ValueError: If an id is not a node of this graph.
+        """
+        selected = set(node_ids)
+        missing = selected - self._nodes.keys()
+        if missing:
+            raise ValueError(f"Nodes {sorted(missing)!r} are not part of the graph.")
+
+        result = Graph(directed=self._directed)
+        for node in self._nodes.values():
+            if node.id in selected:
+                result.add_node(node)
+        for edge in self._edges.values():
+            if edge.source.id in selected and edge.target.id in selected:
+                result.add_edge(edge)
+        return result
 
     def __repr__(self) -> str:
         return (

@@ -73,3 +73,37 @@ class GraphTests(unittest.TestCase):
 
         self.assertEqual(len(graph.nodes), 1)
         self.assertEqual(graph.edges, [])
+
+    def test_subgraph_keeps_selected_nodes_and_edges_between_them(self) -> None:
+        graph = Graph(directed=False)
+        a, b, c = Node("a"), Node("b"), Node("c")
+        for node in (a, b, c):
+            graph.add_node(node)
+        ab, bc = Edge("ab", a, b), Edge("bc", b, c)
+        graph.add_edge(ab)
+        graph.add_edge(bc)
+
+        result = graph.subgraph(["b", "a"])
+
+        self.assertFalse(result.directed)
+        self.assertEqual([node.id for node in result.nodes], ["a", "b"])
+        self.assertEqual(result.edges, [ab])
+        self.assertIs(result.get_node("a"), a)
+        self.assertEqual(len(graph.nodes), 3)
+        self.assertEqual(len(graph.edges), 2)
+
+    def test_subgraph_can_be_applied_successively(self) -> None:
+        graph = Graph(directed=True)
+        for node_id in ("a", "b", "c"):
+            graph.add_node(Node(node_id))
+
+        result = graph.subgraph(["a", "b"]).subgraph(["b"])
+
+        self.assertEqual([node.id for node in result.nodes], ["b"])
+
+    def test_subgraph_rejects_unknown_node_ids(self) -> None:
+        graph = Graph(directed=True)
+        graph.add_node(Node("a"))
+
+        with self.assertRaises(ValueError):
+            graph.subgraph(["a", "missing"])

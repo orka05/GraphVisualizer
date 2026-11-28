@@ -67,3 +67,19 @@ class DataSourcePlugin(Plugin):
         Raises:
             ValueError: If the data source cannot be read or parsed.
         """
+
+
+class VisualizerPlugin(Plugin):
+    """Turns a graph into an HTML string that the platform puts on the page.
+
+    Subclass this class for full control over the appearance and behavior of
+    the graph. The HTML may contain its own styles and scripts. Every element
+    that represents a node must have a "data-node-id" attribute, so that the
+    platform can select the same node in all views.
+
+    For simple graphs, subclass NodeVisualizerPlugin instead.
+    """
+
+    @abstractmethod
+    def render(self, graph: Graph) -> str:
+        """Return the HTML representation of the graph."""

@@ -42,6 +42,22 @@ class FilteringTests(unittest.TestCase):
                 result = filter_graph(self.graph, query)
                 self.assertEqual([node.id for node in result.nodes], expected)
 
+    def test_filter_removes_only_enclosing_single_quotes(self) -> None:
+        self.graph.add_node(Node("obrien", {"name": "O'Brien"}))
+        self.graph.add_node(Node("empty", {"name": ""}))
+        self.graph.add_node(Node("quoted", {"name": "'Alice Smith'"}))
+        cases = {
+            "name == 'Alice Smith'": ["alice"],
+            "name == 'O'Brien'": ["obrien"],
+            "name == ''": ["empty"],
+            "name == ''Alice Smith''": ["quoted"],
+            "age >= '18'": ["alice", "bob"],
+        }
+        for query, expected in cases.items():
+            with self.subTest(query=query):
+                result = filter_graph(self.graph, query)
+                self.assertEqual([node.id for node in result.nodes], expected)
+
     def test_filters_can_be_chained_and_keep_only_internal_edges(self) -> None:
         adults = filter_graph(self.graph, "age >= 18")
         older_adults = filter_graph(adults, "age > 18")

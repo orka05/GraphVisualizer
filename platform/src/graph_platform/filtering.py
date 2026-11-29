@@ -21,7 +21,8 @@ _COMPARATORS = {
 def filter_graph(graph: Graph, query: str) -> Graph:
     """Return the subgraph of nodes matching an attribute comparison.
 
-    Values are parsed using the type of the attribute on each node.
+    An enclosing pair of single quotes is removed before parsing the value
+    using the type of the attribute on each node.
     Dates use YYYY-MM-DD. Nodes without the attribute are skipped.
     Raise ValueError for a malformed query or an incompatible value.
     """
@@ -33,6 +34,8 @@ def filter_graph(graph: Graph, query: str) -> Graph:
     attribute = attribute.strip()
     if not attribute:
         raise ValueError("The filter must specify an attribute name.")
+    if len(raw_value) >= 2 and ((raw_value.startswith("'") and raw_value.endswith("'")) or (raw_value.startswith('"') and raw_value.endswith('"'))):
+        raw_value = raw_value[1:-1]
 
     compare = _COMPARATORS[symbol]
     parsed_values: dict[type[AttributeValue], AttributeValue] = {}

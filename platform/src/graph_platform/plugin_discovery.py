@@ -1,5 +1,6 @@
 """Discover graph plugins registered by installed Python packages."""
 
+import logging
 from importlib.metadata import entry_points
 from typing import TypeVar
 
@@ -9,6 +10,7 @@ DATA_SOURCE_GROUP = "graph_visualizer.data_sources"
 VISUALIZER_GROUP = "graph_visualizer.visualizers"
 
 PluginType = TypeVar("PluginType", bound=Plugin)
+logger = logging.getLogger(__name__)
 
 
 def discover_data_source_plugins() -> list[DataSourcePlugin]:
@@ -24,14 +26,20 @@ def discover_visualizer_plugins() -> list[VisualizerPlugin]:
 def _discover_plugins(
     group: str, expected_type: type[PluginType]
 ) -> list[PluginType]:
-    """Load registered plugin classes and instantiate them without arguments."""
+    """Instantiate valid registered plugins and log failures individually."""
     plugins: list[PluginType] = []
     for registration in entry_points(group=group):
-        target: object = registration.load()
-        if not isinstance(target, type) or not issubclass(target, expected_type):
-            raise TypeError(
-                f"Entry point {registration.name!r} in {group!r} must refer to "
-                f"a subclass of {expected_type.__name__}."
+        try:
+            target: object = registration.load()
+            if not isinstance(target, type) or not issubclass(target, expected_type):
+                raise TypeError(f"Expected a subclass of {expected_type.__name__}.")
+            plugins.append(target())
+        except Exception:
+            logger.warning(
+                "Skipping entry point %r in %r (%s).",
+                registration.name,
+                group,
+                registration.value,
+                exc_info=True,
             )
-        plugins.append(target())
     return plugins

@@ -42,6 +42,11 @@ class StubVisualizer(VisualizerPlugin):
         raise AssertionError("Discovery should only instantiate the plugin.")
 
 
+class BrokenDataSource(StubDataSource):
+    def __init__(self) -> None:
+        raise RuntimeError("Broken constructor")
+
+
 class PluginDiscoveryTests(unittest.TestCase):
     def test_returns_empty_lists_when_no_plugins_are_registered(self) -> None:
         with TemporaryDirectory() as directory, patch.object(sys, "path", [directory]):
@@ -64,16 +69,25 @@ class PluginDiscoveryTests(unittest.TestCase):
         self.assertEqual([type(plugin) for plugin in sources], [StubDataSource])
         self.assertEqual([type(plugin) for plugin in visualizers], [StubVisualizer])
 
-    def test_rejects_a_plugin_registered_in_the_wrong_group(self) -> None:
+    def test_skips_broken_entry_points_and_discovers_remaining_plugins(self) -> None:
         with TemporaryDirectory() as directory:
             self._register_plugins(
                 Path(directory),
                 "[graph_visualizer.data_sources]\n"
-                f"wrong = {__name__}:StubVisualizer\n",
+                f"wrong = {__name__}:StubVisualizer\n"
+                f"missing = {__name__}:MissingPlugin\n"
+                f"broken = {__name__}:BrokenDataSource\n"
+                f"source = {__name__}:StubDataSource\n",
             )
             with patch.object(sys, "path", [directory]):
-                with self.assertRaisesRegex(TypeError, "wrong.*DataSourcePlugin"):
-                    discover_data_source_plugins()
+                with self.assertLogs("graph_platform.plugin_discovery", "WARNING") as logs:
+                    sources = discover_data_source_plugins()
+
+        self.assertEqual([type(plugin) for plugin in sources], [StubDataSource])
+        self.assertEqual(len(logs.records), 3)
+        for record, name in zip(logs.records, ("wrong", "missing", "broken")):
+            self.assertIn(f"entry point {name!r}", record.getMessage())
+            self.assertIn("graph_visualizer.data_sources", record.getMessage())
 
     def _register_plugins(self, directory: Path, registrations: str) -> None:
         metadata = directory / "test_plugins-1.0.dist-info"

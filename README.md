@@ -1,8 +1,9 @@
 # GraphVisualizer
 
 Graph visualization project based on the [original course specification](https://github.com/DanijelRadakovic/sok/blob/master/00-specifkacija-projekta/README.md).
-Currently, only the initial Flask application and API and platform packaging are set up.
-The graph model, search, filters, workspaces, CLI, and plugins are not yet implemented.
+The shared API implements the graph model. The platform supports graph search,
+filtering, and discovery of installed plugins. The Flask application provides an
+initial web interface. Workspaces and the CLI are still pending.
 
 ## Team 18
 
@@ -32,6 +33,26 @@ Plugin contracts are defined in `graph_api`.
   `name` and `render_node`. Override `config` or `edge_label` if needed.
 - Custom visualizer: subclass `VisualizerPlugin` and define `identifier`,
   `name` and `render` to control the whole HTML output.
+
+Register the plugin class as a Python entry point in the plugin package's
+`pyproject.toml`. Use `graph_visualizer.data_sources` for data sources and
+`graph_visualizer.visualizers` for both kinds of visualizer. For example, a
+package that provides both could declare:
+
+```toml
+[project.entry-points."graph_visualizer.data_sources"]
+example_source = "my_plugin.sources:ExampleSource"
+
+[project.entry-points."graph_visualizer.visualizers"]
+example_visualizer = "my_plugin.visualizers:ExampleVisualizer"
+```
+
+Each entry point uses `module:ClassName` and must refer to a plugin class that
+can be instantiated without arguments. Install the package into the same Python
+environment as the platform so discovery can read its entry point metadata.
+Reinstall the package after adding or changing entry points, including for an
+editable install. Discovery logs and skips entries that fail to load or
+instantiate or point to the wrong kind of class.
 
 ## Installation on Windows (PowerShell)
 
@@ -85,6 +106,7 @@ Run both checks before merging a pull request:
 ```powershell
 .\.venv\Scripts\python.exe -m pyright
 .\.venv\Scripts\python.exe -m unittest discover -s api\tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s platform\tests -v
 .\.venv\Scripts\python.exe -m unittest discover -s graph_explorer\tests -v
 ```
 

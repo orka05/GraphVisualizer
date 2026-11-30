@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="900" viewBox="0 0 1800 900" role="img" aria-label="Dijagram klasa — GraphVisualizer">
+<defs><marker id="open" viewBox="0 0 12 12" markerWidth="8" markerHeight="8" refX="11" refY="6" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#475569"/></marker><marker id="inherit" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto"><path d="M1 1L11 6L1 11Z" fill="white" stroke="#475569"/></marker></defs>
+<rect width="1800" height="900" fill="#fff"/><g font-family="Segoe UI, Arial, sans-serif">
+<text x="30" y="61" font-size="32" font-weight="700" fill="#172554" text-anchor="start">Dijagram klasa — GraphVisualizer</text>
+<rect x="30" y="92" width="398" height="750" rx="12" fill="#eef7ff" stroke="#bfdbfe"/>
+<text x="46" y="122" font-size="17" font-weight="700" fill="#172554" text-anchor="start">graph_api.model</text>
+<rect x="468" y="92" width="410" height="360" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="484" y="122" font-size="17" font-weight="700" fill="#172554" text-anchor="start">graph_platform.service</text>
+<rect x="918" y="92" width="846" height="750" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+<text x="934" y="122" font-size="17" font-weight="700" fill="#172554" text-anchor="start">graph_api.plugins</text>
+<polyline points="190,384 190,450" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#open)"/>
+<text x="200" y="422" font-size="12" font-weight="400" fill="#172554" text-anchor="start">0..* edges</text>
+<polyline points="395,342 410,342 410,724 395,724" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#open)"/>
+<text x="324" y="664" font-size="12" font-weight="400" fill="#172554" text-anchor="start">0..* nodes</text>
+<polyline points="150,577 150,685" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#open)"/>
+<text x="73" y="640" font-size="12" font-weight="400" fill="#172554" text-anchor="start">1 source</text>
+<polyline points="295,577 295,685" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#open)"/>
+<text x="305" y="640" font-size="12" font-weight="400" fill="#172554" text-anchor="start">1 target</text>
+<polyline points="489,266 395,266" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#open)"/>
+<text x="403" y="254" font-size="12" font-weight="400" fill="#172554" text-anchor="start">0..1 po polju</text>
+<polyline points="857,348 941,348" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<polyline points="857,197 896,197 896,272 1555,272 1555,310" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<polyline points="1115,310 1115,249 1225,249 1225,247" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#inherit)"/>
+<polyline points="1405,310 1405,247" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#inherit)"/>
+<polyline points="1538,500 1538,393" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#inherit)"/>
+<polyline points="1122,443 1122,520" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<polyline points="1538,652 1538,710" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="55" y="169" width="340" height="215" fill="#fff" stroke="#64748b"/><rect x="56" y="170" width="338" height="38" fill="#e2e8f0"/>
+<text x="225" y="194" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Graph</text>
+<text x="67" y="228" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ directed: bool</text>
+<text x="67" y="247" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ nodes: list[Node]</text>
+<text x="67" y="266" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ edges: list[Edge]</text>
+<path d="M55 277h340" stroke="#64748b"/>
+<text x="67" y="297" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ add_node(node: Node): None</text>
+<text x="67" y="316" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ add_edge(edge: Edge): None</text>
+<text x="67" y="335" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ get_node(node_id: str): Node | None</text>
+<text x="67" y="354" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ get_edge(edge_id: str): Edge | None</text>
+<text x="67" y="373" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ subgraph(node_ids: Iterable[str]): Graph</text>
+<rect x="55" y="450" width="340" height="127" fill="#fff" stroke="#64748b"/><rect x="56" y="451" width="338" height="38" fill="#e2e8f0"/>
+<text x="225" y="475" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Edge</text>
+<text x="67" y="509" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ id: str</text>
+<text x="67" y="528" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ source: Node</text>
+<text x="67" y="547" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ target: Node</text>
+<text x="67" y="566" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ attributes: dict[str, AttributeValue]</text>
+<rect x="55" y="685" width="340" height="89" fill="#fff" stroke="#64748b"/><rect x="56" y="686" width="338" height="38" fill="#e2e8f0"/>
+<text x="225" y="710" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Node</text>
+<text x="67" y="744" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ id: str</text>
+<text x="67" y="763" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ attributes: dict[str, AttributeValue]</text>
+<rect x="489" y="169" width="368" height="196" fill="#fff" stroke="#64748b"/><rect x="490" y="170" width="366" height="38" fill="#e2e8f0"/>
+<text x="673" y="194" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">GraphService</text>
+<text x="501" y="228" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ graph: Graph</text>
+<text x="501" y="247" font-size="14" font-weight="400" fill="#172554" text-anchor="start">− _loaded: Graph | None</text>
+<text x="501" y="266" font-size="14" font-weight="400" fill="#172554" text-anchor="start">− _current: Graph | None</text>
+<path d="M489 277h368" stroke="#64748b"/>
+<text x="501" y="297" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ load(source: DataSourcePlugin, values): Graph</text>
+<text x="501" y="316" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ apply(operation: GraphOperation): Graph</text>
+<text x="501" y="335" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ reset(): Graph</text>
+<text x="501" y="354" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ render(visualizer: VisualizerPlugin): str</text>
+<rect x="1155" y="145" width="355" height="102" fill="#fff" stroke="#64748b"/><rect x="1156" y="146" width="353" height="51" fill="#e2e8f0"/>
+<text x="1332.5" y="163" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">«abstract»</text>
+<text x="1332.5" y="184" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Plugin</text>
+<text x="1167" y="217" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ identifier: str</text>
+<text x="1167" y="236" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ name: str</text>
+<rect x="941" y="310" width="365" height="133" fill="#fff" stroke="#64748b"/><rect x="942" y="311" width="363" height="51" fill="#e2e8f0"/>
+<text x="1123.5" y="328" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">«abstract»</text>
+<text x="1123.5" y="349" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">DataSourcePlugin</text>
+<text x="953" y="382" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ parameters: Sequence[PluginParameter]</text>
+<path d="M941 393h365" stroke="#64748b"/>
+<text x="953" y="413" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ load(values: Mapping[str, str]): Graph</text>
+<text x="953" y="432" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ build_graph(values: Mapping[str, str]): Graph</text>
+<rect x="1340" y="310" width="397" height="83" fill="#fff" stroke="#64748b"/><rect x="1341" y="311" width="395" height="51" fill="#e2e8f0"/>
+<text x="1538.5" y="328" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">«abstract»</text>
+<text x="1538.5" y="349" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">VisualizerPlugin</text>
+<text x="1352" y="382" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ render(graph: Graph): str</text>
+<rect x="941" y="520" width="365" height="108" fill="#fff" stroke="#64748b"/><rect x="942" y="521" width="363" height="38" fill="#e2e8f0"/>
+<text x="1123.5" y="545" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">PluginParameter</text>
+<text x="953" y="579" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ name: str</text>
+<text x="953" y="598" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ label: str</text>
+<text x="953" y="617" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ description: str</text>
+<rect x="1340" y="500" width="397" height="152" fill="#fff" stroke="#64748b"/><rect x="1341" y="501" width="395" height="51" fill="#e2e8f0"/>
+<text x="1538.5" y="518" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">«abstract»</text>
+<text x="1538.5" y="539" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">NodeVisualizerPlugin</text>
+<text x="1352" y="572" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ config: VisualizerConfig</text>
+<path d="M1340 583h397" stroke="#64748b"/>
+<text x="1352" y="603" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ render_node(node: Node): str</text>
+<text x="1352" y="622" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ edge_label(edge: Edge): str</text>
+<text x="1352" y="641" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ render(graph: Graph): str</text>
+<rect x="1340" y="710" width="397" height="127" fill="#fff" stroke="#64748b"/><rect x="1341" y="711" width="395" height="38" fill="#e2e8f0"/>
+<text x="1538.5" y="735" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">VisualizerConfig</text>
+<text x="1352" y="769" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ link_distance: int = 150</text>
+<text x="1352" y="788" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ repulsion: int = 300</text>
+<text x="1352" y="807" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ draggable: bool = True</text>
+<text x="1352" y="826" font-size="14" font-weight="400" fill="#172554" text-anchor="start">+ zoomable: bool = True</text>
+<text x="55" y="817" font-size="14" font-weight="400" fill="#172554" text-anchor="start">AttributeValue = int | str | float | date</text>
+<text x="489" y="423" font-size="14" font-weight="400" fill="#172554" text-anchor="start">GraphOperation = Callable[[Graph], Graph]</text>
+<text x="30" y="877" font-size="14" font-weight="400" fill="#172554" text-anchor="start">Puna linija sa praznim trouglom označava nasleđivanje. Isprekidana linija označava zavisnost.</text>
+</g></svg>

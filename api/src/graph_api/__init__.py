@@ -1,6 +1,6 @@
 """Shared graph model and plugin contracts."""
 
-from graph_api.model import AttributeValue, Edge, Graph, Node
+from graph_api.model import AttributeValue, Attributes, Edge, Graph, GraphElement, Node
 from graph_api.plugins import (
     DataSourcePlugin,
     NodeVisualizerPlugin,
@@ -12,9 +12,11 @@ from graph_api.plugins import (
 
 __all__ = [
     "AttributeValue",
+    "Attributes",
     "DataSourcePlugin",
     "Edge",
     "Graph",
+    "GraphElement",
     "Node",
     "NodeVisualizerPlugin",
     "Plugin",

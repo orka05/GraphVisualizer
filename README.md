@@ -12,10 +12,8 @@ Team members: Vladimir Petrović, Nikola Petrović, Igor Panić, Danilo Torbica.
 ## Structure
 
 - `api/`: shared graph model and plugin contracts; Python package `graph_api`.
-- `platform/`: core library `graph_platform`, with separate Flask integration
-  in `web.py`. Web routes, HTML templates, and static content are located here.
-  The core package does not import Flask; Flask is an optional platform dependency.
-- `graph_explorer/`: Flask application that registers the platform's Blueprint.
+- `platform/`: core library `graph_platform` for graph operations and plugin integration.
+- `graph_explorer/`: Flask application
 - `data_source_plugin-1/`, `data_source_plugin-2/`, `simple_visualizer/`, and
   `block_visualizer/`: placeholder packages without implementations, each with its own
   `pyproject.toml` and `src/<package_name>/__init__.py`. Each depends on the API
@@ -26,6 +24,13 @@ Team members: Vladimir Petrović, Nikola Petrović, Igor Panić, Danilo Torbica.
 ## Writing plugins
 
 Plugin contracts are defined in `graph_api`.
+
+A data source builds a `Graph` from `Node` and `Edge` objects. Both inherit
+from `GraphElement`, which provides a non-empty `id` that cannot be changed
+and `attributes`. Attribute names must be `str`. Values must be `int`, `str`,
+`float`, or `date` and keep their type. Other types, including `bool`, `None`,
+and `datetime`, raise `TypeError` when they are added, either in the
+constructor or later through `attributes`.
 
 - Data source: subclass `DataSourcePlugin` and define `identifier`, `name`,
   `parameters` and `build_graph`.

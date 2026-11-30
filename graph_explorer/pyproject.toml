@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "Flask application for the graph platform."
 requires-python = ">=3.10"
 dependencies = [
-    "graph-platform[flask]==0.1.0",
+    "Flask>=3.1,<4",
+    "graph-platform==0.1.0",
     "data-source-plugin-1==0.1.0",
     "data-source-plugin-2==0.1.0",
     "simple-visualizer==0.1.0",
@@ -17,3 +18,6 @@ dependencies = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+graph_explorer = ["templates/*.html", "static/*.css"]

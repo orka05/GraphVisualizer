@@ -1,6 +1,6 @@
 from flask import Flask
 
-from graph_platform.web import web
+from graph_explorer.web import web
 
 
 def create_app() -> Flask:

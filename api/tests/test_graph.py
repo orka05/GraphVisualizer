@@ -91,6 +91,55 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(len(graph.nodes), 1)
         self.assertEqual(graph.edges, [])
 
+    def test_node_connected_to_edge_cannot_be_removed(self) -> None:
+        graph = Graph(directed=True)
+        a, b, c = Node("a"), Node("b"), Node("c")
+        for node in (a, b, c):
+            graph.add_node(node)
+        graph.add_edge(Edge("ab", a, b))
+        graph.add_edge(Edge("cc", c, c))
+
+        for node_id in ("a", "b", "c"):
+            with self.subTest(node_id=node_id), self.assertRaises(ValueError):
+                graph.remove_node(node_id)
+
+        self.assertEqual([node.id for node in graph.nodes], ["a", "b", "c"])
+
+    def test_node_can_be_removed_after_its_edges(self) -> None:
+        graph = Graph(directed=True)
+        a, b = Node("a"), Node("b")
+        graph.add_node(a)
+        graph.add_node(b)
+        ab = Edge("ab", a, b)
+        graph.add_edge(ab)
+
+        self.assertIs(graph.remove_edge("ab"), ab)
+        self.assertIs(graph.remove_node("a"), a)
+
+        self.assertIsNone(graph.get_edge("ab"))
+        self.assertIsNone(graph.get_node("a"))
+        self.assertEqual([node.id for node in graph.nodes], ["b"])
+
+    def test_nodes_can_be_reconnected_after_undirected_edge_is_removed(self) -> None:
+        graph = Graph(directed=False)
+        a, b = Node("a"), Node("b")
+        graph.add_node(a)
+        graph.add_node(b)
+        graph.add_edge(Edge("ab", a, b))
+
+        graph.remove_edge("ab")
+        graph.add_edge(Edge("ba", b, a))
+
+        self.assertEqual([edge.id for edge in graph.edges], ["ba"])
+
+    def test_removing_unknown_ids_is_rejected(self) -> None:
+        graph = Graph(directed=True)
+
+        with self.assertRaises(ValueError):
+            graph.remove_node("missing")
+        with self.assertRaises(ValueError):
+            graph.remove_edge("missing")
+
     def test_subgraph_keeps_selected_nodes_and_edges_between_them(self) -> None:
         graph = Graph(directed=False)
         a, b, c = Node("a"), Node("b"), Node("c")

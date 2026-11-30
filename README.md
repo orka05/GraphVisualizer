@@ -27,6 +27,13 @@ Team members: Vladimir Petrović, Nikola Petrović, Igor Panić, Danilo Torbica.
 
 Plugin contracts are defined in `graph_api`.
 
+A data source builds a `Graph` from `Node` and `Edge` objects. Both inherit
+from `GraphElement`, which provides a non-empty `id` that cannot be changed
+and `attributes`. Attribute names must be `str`. Values must be `int`, `str`,
+`float`, or `date` and keep their type. Other types, including `bool`, `None`,
+and `datetime`, raise `TypeError` when they are added, either in the
+constructor or later through `attributes`.
+
 - Data source: subclass `DataSourcePlugin` and define `identifier`, `name`,
   `parameters` and `build_graph`.
 - Simple visualizer: subclass `NodeVisualizerPlugin` and define `identifier`,

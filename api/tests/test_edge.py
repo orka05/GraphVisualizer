@@ -21,3 +21,9 @@ class EdgeTests(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             Edge("", node, node)
+
+    def test_unsupported_attribute_type_is_rejected(self) -> None:
+        node = Node("1")
+
+        with self.assertRaises(TypeError):
+            Edge("e1", node, node, {"weight": None})  # type: ignore[dict-item]

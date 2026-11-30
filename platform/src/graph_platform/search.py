@@ -2,7 +2,6 @@
 
 from graph_api import Graph
 
-
 def search_graph(graph: Graph, query: str) -> Graph:
     """Return the subgraph of nodes with an attribute name or value matching query.
 

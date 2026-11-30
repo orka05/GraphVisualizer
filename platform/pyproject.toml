@@ -5,15 +5,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "graph-platform"
 version = "0.1.0"
-description = "Graph platform and web integration."
+description = "Graph manipulation and plugin integration library."
 requires-python = ">=3.10"
 dependencies = ["graph-api==0.1.0"]
 
-[project.optional-dependencies]
-flask = ["Flask>=3.1,<4"]
-
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.setuptools.package-data]
-graph_platform = ["templates/*.html", "static/*.css"]

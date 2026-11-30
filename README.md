@@ -12,10 +12,8 @@ Team members: Vladimir Petrović, Nikola Petrović, Igor Panić, Danilo Torbica.
 ## Structure
 
 - `api/`: shared graph model and plugin contracts; Python package `graph_api`.
-- `platform/`: core library `graph_platform`, with separate Flask integration
-  in `web.py`. Web routes, HTML templates, and static content are located here.
-  The core package does not import Flask; Flask is an optional platform dependency.
-- `graph_explorer/`: Flask application that registers the platform's Blueprint.
+- `platform/`: core library `graph_platform` for graph operations and plugin integration.
+- `graph_explorer/`: Flask application
 - `data_source_plugin-1/`, `data_source_plugin-2/`, `simple_visualizer/`, and
   `block_visualizer/`: placeholder packages without implementations, each with its own
   `pyproject.toml` and `src/<package_name>/__init__.py`. Each depends on the API
